@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yunshan-demo.cn · 网站体检报告</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --p0: #dc2626;
+      --p1: #d97706;
+      --p2: #0891b2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 32px 36px 24px;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #0b1220 0%, #12233f 52%, #1d3b66 100%);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.28);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -150px;
+      top: -210px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.55), transparent 66%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: #e2e8f0;
+    }
+    .brand img {
+      height: 30px;
+      max-width: 150px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .date { font-size: 13px; color: #94a3b8; }
+    .hero-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 10px 0 0;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .ring { flex: 0 0 auto; text-align: center; }
+    .ring svg { display: block; }
+    .ring-label { font-size: 12px; color: #cbd5e1; text-align: center; margin-top: 2px; }
+    .hero-foot {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 13px;
+      color: #cbd5e1;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Summary */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      break-inside: avoid;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+    .stat-value { font-size: 26px; line-height: 1.15; font-weight: 700; }
+    .stat-hint { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.p0 { background: var(--p0); }
+    .dot.p1 { background: var(--p1); }
+    .dot.p2 { background: var(--p2); }
+    .dot + .dot, .stat-hint .dot:not(:first-child) { margin-left: 4px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 17px; margin: 0; letter-spacing: 0.01em; }
+    .section-sub { font-size: 12px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+    .empty { color: #15803d; font-weight: 600; margin: 6px 0; }
+
+    /* Categories */
+    .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+    .cat { break-inside: avoid; }
+    .cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .cat-name { font-size: 14px; font-weight: 600; }
+    .cat-score { font-size: 15px; font-weight: 700; }
+    .bar {
+      height: 8px;
+      background: #eef2f7;
+      border-radius: 999px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .bar span { display: block; height: 100%; border-radius: 999px; }
+    .cat-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+    /* Issues */
+    .group { margin-top: 18px; }
+    .group:first-of-type { margin-top: 0; }
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+    .group-title .dot { width: 8px; height: 8px; }
+    .group-count {
+      font-size: 11px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .issue {
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      background: #fff;
+    }
+    .issue.sev-P0 { border-left-color: var(--p0); }
+    .issue.sev-P1 { border-left-color: var(--p1); }
+    .issue.sev-P2 { border-left-color: var(--p2); }
+    .issue-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .issue-head h4 { font-size: 15px; margin: 0; flex: 1 1 auto; }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .chip.sev-P0 { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .chip.sev-P1 { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .chip.sev-P2 { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .cat-tag { font-size: 11px; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+    .issue-detail { margin: 9px 0 0; font-size: 14px; color: #334155; }
+    .mini-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .evidence { margin-top: 12px; }
+    .evidence pre {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-x: auto;
+    }
+    .fix {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .fix p { margin: 0; font-size: 13px; color: #1e3a8a; }
+    .fix-hours {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    /* Quote */
+    .quote-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .quote-table th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 0 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .quote-table th:last-child, .quote-table td:last-child { text-align: right; }
+    .quote-table td { padding: 11px 0; border-bottom: 1px solid #f1f5f9; }
+    .quote-table .line-count { color: var(--muted); font-size: 12px; margin-left: 4px; }
+    .quote-table tr.total td {
+      border-bottom: 0;
+      border-top: 2px solid var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+      padding-top: 12px;
+    }
+    .quote-note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+
+    /* Footer */
+    .footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 12px; }
+    .footer p { max-width: 640px; margin: 6px auto 0; line-height: 1.6; }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px 14px 32px; }
+      .hero { padding: 24px 22px 20px; }
+      .hero-main { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 26px; }
+      .summary, .cats { grid-template-columns: 1fr; }
+      .fix { flex-direction: column; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .hero, .stat, .card { box-shadow: none; }
+      .issue, .stat, .cat, .hero, .quote-card { break-inside: avoid; }
+      .card { border-color: #dbe2ea; }
+      .issues-card { break-before: page; }
+      .group-title, .section-head { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span>山间设计工作室</span>
+      </div>
+      <div class="date">2026-11-28</div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="eyebrow">面向客户的网站问题清单与修复报价</div>
+        <h1>yunshan-demo.cn</h1>
+      </div>
+      <div>
+        <svg width="146" height="146" viewBox="0 0 146 146" role="img" aria-label="综合评分">
+          <circle cx="73" cy="73" r="54" fill="none"
+                  stroke="rgba(255,255,255,0.16)" stroke-width="10"></circle>
+          <circle cx="73" cy="73" r="54" fill="none"
+                  stroke="#D97706" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="339.29"
+                  stroke-dashoffset="135.38"
+                  transform="rotate(-90 73 73)"></circle>
+          <text x="73" y="72" text-anchor="middle" fill="#f8fafc"
+                font-size="30" font-weight="700">60.1</text>
+          <text x="73" y="92" text-anchor="middle" fill="#cbd5e1" font-size="11">/ 100</text>
+        </svg>
+        <div class="ring-label">综合评分</div>
+      </div>
+    </div>
+    <div class="hero-foot">检测范围：2 个页面 · 2026-11-28</div>
+  </header>
+
+  <section class="summary">
+    <div class="stat">
+      <span class="stat-label">待修复项</span>
+      <strong class="stat-value">17</strong>
+      <span class="stat-hint">
+        <i class="dot p0"></i>0
+        <i class="dot p1"></i>8
+        <i class="dot p2"></i>9
+      </span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">预计工时</span>
+      <strong class="stat-value">16.5 <small>小时</small></strong>
+      <span class="stat-hint">按 P0–P2 优先级估算</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">修复报价</span>
+      <strong class="stat-value">¥6,600</strong>
+      <span class="stat-hint">费率 ¥400/小时</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>分类得分</h2>
+      <span class="section-sub">20 / 37</span>
+    </div>
+    <div class="cats">
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">可用性与性能</span>
+          <span class="cat-score" style="color: #D97706">67.0</span>
+        </div>
+        <div class="bar"><span style="width: 67.0%; background: #D97706;"></span></div>
+        <div class="cat-meta">6 / 10</div>
+      </div>
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">安全与 HTTPS</span>
+          <span class="cat-score" style="color: #D97706">53.8</span>
+        </div>
+        <div class="bar"><span style="width: 53.8%; background: #D97706;"></span></div>
+        <div class="cat-meta">2 / 6</div>
+      </div>
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">搜索优化</span>
+          <span class="cat-score" style="color: #2563EB">77.9</span>
+        </div>
+        <div class="bar"><span style="width: 77.9%; background: #2563EB;"></span></div>
+        <div class="cat-meta">9 / 13</div>
+      </div>
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">内容与可访问性</span>
+          <span class="cat-score" style="color: #DC2626">13.3</span>
+        </div>
+        <div class="bar"><span style="width: 13.3%; background: #DC2626;"></span></div>
+        <div class="cat-meta">1 / 5</div>
+      </div>
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">中国站点适配</span>
+          <span class="cat-score" style="color: #2563EB">82.4</span>
+        </div>
+        <div class="bar"><span style="width: 82.4%; background: #2563EB;"></span></div>
+        <div class="cat-meta">2 / 3</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card issues-card">
+    <div class="section-head">
+      <h2>发现的问题</h2>
+      <span class="section-sub">17</span>
+    </div>
+      <div class="group">
+        <h3 class="group-title">
+          <i class="dot p1"></i>建议修复
+          <span class="group-count">8</span>
+        </h3>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>缺少移动端视口设置</h4>
+            <span class="cat-tag">可用性与性能</span>
+          </div>
+          <p class="issue-detail">页面没有 viewport meta，手机端会按桌面宽度缩放显示。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>（未设置 viewport meta）</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>添加 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>同步脚本阻塞渲染</h4>
+            <span class="cat-tag">可用性与性能</span>
+          </div>
+          <p class="issue-detail">页面头部有 2 个同步脚本，会推迟首屏渲染。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>2 个同步脚本位于 &lt;head&gt;</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>为脚本添加 defer/async，或移到页面底部。</p>
+            </div>
+            <span class="fix-hours">1.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>页面资源体积偏大</h4>
+            <span class="cat-tag">可用性与性能</span>
+          </div>
+          <p class="issue-detail">首页依赖 14 个资源，合计约 3.4 MB。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>14 个资源，3.4 MB</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>压缩图片、移除未使用脚本与样式，优先使用 WebP/AVIF。</p>
+            </div>
+            <span class="fix-hours">3 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>SSL 证书即将过期</h4>
+            <span class="cat-tag">安全与 HTTPS</span>
+          </div>
+          <p class="issue-detail">证书剩余 18 天，过期后浏览器会拦截访问。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>证书剩余 18 天</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>续期证书并开启自动续期。</p>
+            </div>
+            <span class="fix-hours">1 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>缺少内容安全策略（CSP）</h4>
+            <span class="cat-tag">安全与 HTTPS</span>
+          </div>
+          <p class="issue-detail">未配置 CSP，脚本注入类风险缺少一层防护。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>（缺失）</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>逐步配置 Content-Security-Policy，先用 report-only 模式观察。</p>
+            </div>
+            <span class="fix-hours">1.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>缺少 HSTS 安全头</h4>
+            <span class="cat-tag">安全与 HTTPS</span>
+          </div>
+          <p class="issue-detail">未声明 Strict-Transport-Security，无法强制浏览器使用 HTTPS。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>（缺失）</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>添加 Strict-Transport-Security: max-age=31536000; includeSubDomains。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>图片缺少替代文本</h4>
+            <span class="cat-tag">内容与可访问性</span>
+          </div>
+          <p class="issue-detail">4/4 张图片缺少 alt，读屏软件与搜索引擎无法理解图片内容。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>/room-1.jpg
+/room-2.jpg
+/room-3.jpg
+/room-4.jpg</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>为内容图片补充具体 alt，装饰图片使用空 alt。</p>
+            </div>
+            <span class="fix-hours">2 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P1">
+          <div class="issue-head">
+            <span class="chip sev-P1">建议修复</span>
+            <h4>表单控件缺少标签</h4>
+            <span class="cat-tag">内容与可访问性</span>
+          </div>
+          <p class="issue-detail">1 个输入框没有关联 label 或 aria-label。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>input name=date</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>为每个输入框关联 label，或添加 aria-label。</p>
+            </div>
+            <span class="fix-hours">1 小时</span>
+          </div>
+        </article>
+      </div>
+      <div class="group">
+        <h3 class="group-title">
+          <i class="dot p2"></i>可选优化
+          <span class="group-count">9</span>
+        </h3>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>图片未启用懒加载</h4>
+            <span class="cat-tag">可用性与性能</span>
+          </div>
+          <p class="issue-detail">页面有 4 张图片未使用 loading=&#34;lazy&#34;，首屏加载压力较大。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>4/4 张图片未使用 loading=&#34;lazy&#34;</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>为视口外图片添加 loading=&#34;lazy&#34;。</p>
+            </div>
+            <span class="fix-hours">1 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>缺少基础安全响应头</h4>
+            <span class="cat-tag">安全与 HTTPS</span>
+          </div>
+          <p class="issue-detail">缺少：x-content-type-options, referrer-policy, permissions-policy。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>x-content-type-options, referrer-policy, permissions-policy</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>补齐 X-Frame-Options、X-Content-Type-Options、Referrer-Policy、Permissions-Policy。</p>
+            </div>
+            <span class="fix-hours">1 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>分享卡片信息不完整</h4>
+            <span class="cat-tag">搜索优化</span>
+          </div>
+          <p class="issue-detail">缺少 og:title, og:description, og:image, og:url，在微信与社交平台分享时卡片不完整。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>og:title, og:description, og:image, og:url</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>补全 og:title、og:description、og:image、og:url。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>未找到 sitemap.xml</h4>
+            <span class="cat-tag">搜索优化</span>
+          </div>
+          <p class="issue-detail">站点地图缺失，搜索引擎发现新页面会更慢。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>sitemap.xml -&gt; 404</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>生成 sitemap.xml 并在 robots.txt 中声明。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>页面描述偏短</h4>
+            <span class="cat-tag">搜索优化</span>
+          </div>
+          <p class="issue-detail">描述宽度约 16，建议 70–160。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>字宽 16</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>补充服务内容、覆盖区域与行动号召。</p>
+            </div>
+            <span class="fix-hours">0.3 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>未找到 robots.txt</h4>
+            <span class="cat-tag">搜索优化</span>
+          </div>
+          <p class="issue-detail">缺少 robots.txt，爬虫规则与站点地图入口无处声明。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>未找到 robots.txt</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>添加 robots.txt，声明 Sitemap 地址。</p>
+            </div>
+            <span class="fix-hours">0.2 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>存在空链接</h4>
+            <span class="cat-tag">内容与可访问性</span>
+          </div>
+          <p class="issue-detail">1 个链接没有可读文本，读屏与 SEO 都无法判断去向。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>/about</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>补充链接文字或 aria-label，去掉无意义的 href=&#34;#&#34;。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>标题层级不连续</h4>
+            <span class="cat-tag">内容与可访问性</span>
+          </div>
+          <p class="issue-detail">标题顺序为 H1 → H3，跳级会影响读屏与内容结构。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>H1 → H3</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>按 H1 → H2 → H3 顺序组织内容。</p>
+            </div>
+            <span class="fix-hours">1 小时</span>
+          </div>
+        </article>
+        <article class="issue sev-P2">
+          <div class="issue-head">
+            <span class="chip sev-P2">可选优化</span>
+            <h4>中文标点使用不规范</h4>
+            <span class="cat-tag">中国站点适配</span>
+          </div>
+          <p class="issue-detail">正文中发现 3 处中文与半角标点混用。</p>
+          <div class="evidence">
+            <div class="mini-label">证据</div>
+            <pre>宿位于莫干山半山腰,共有十二间客房.
+腰,共有十二间客房.每间都能看到竹林
+.每间都能看到竹林,欢迎预订。</pre>
+          </div>
+          <div class="fix">
+            <div>
+              <div class="mini-label">修复建议</div>
+              <p>统一使用全角中文标点（，。！？）。</p>
+            </div>
+            <span class="fix-hours">0.5 小时</span>
+          </div>
+        </article>
+      </div>
+    <p class="muted">另有 20 项检查通过，未在下方列出。</p>
+  </section>
+
+  <section class="card quote-card">
+    <div class="section-head">
+      <h2>修复报价</h2>
+    </div>
+    <table class="quote-table">
+      <thead>
+        <tr>
+          <th>待修复项</th>
+          <th>预计工时</th>
+          <th>金额</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="chip sev-P1">建议修复</span>
+            <span class="line-count">× 8</span>
+          </td>
+          <td>11 小时</td>
+          <td>¥4,400</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="chip sev-P2">可选优化</span>
+            <span class="line-count">× 9</span>
+          </td>
+          <td>5.5 小时</td>
+          <td>¥2,200</td>
+        </tr>
+        <tr class="total">
+          <td colspan="2">合计</td>
+          <td>¥6,600</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="quote-note">按 ¥400/小时估算，仅作沟通参考。</p>
+  </section>
+
+  <footer class="footer">
+    <div>由 SiteClinic 生成 · 开源项目 · 山间设计工作室</div>
+    <p>本报告基于对公开页面的静态检测，未执行 JavaScript，性能数据为近似值；结果用于沟通与报价参考，不构成安全评估。</p>
+  </footer>
+</main>
+</body>
+</html>

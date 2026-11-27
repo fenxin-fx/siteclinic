@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --p0: #dc2626;
+      --p1: #d97706;
+      --p2: #0891b2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 32px 36px 24px;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #0b1220 0%, #12233f 52%, #1d3b66 100%);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.28);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -150px;
+      top: -210px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.55), transparent 66%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: #e2e8f0;
+    }
+    .brand img {
+      height: 30px;
+      max-width: 150px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .date { font-size: 13px; color: #94a3b8; }
+    .hero-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 10px 0 0;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .ring { flex: 0 0 auto; text-align: center; }
+    .ring svg { display: block; }
+    .ring-label { font-size: 12px; color: #cbd5e1; text-align: center; margin-top: 2px; }
+    .hero-foot {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 13px;
+      color: #cbd5e1;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Summary */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      break-inside: avoid;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+    .stat-value { font-size: 26px; line-height: 1.15; font-weight: 700; }
+    .stat-hint { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.p0 { background: var(--p0); }
+    .dot.p1 { background: var(--p1); }
+    .dot.p2 { background: var(--p2); }
+    .dot + .dot, .stat-hint .dot:not(:first-child) { margin-left: 4px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 17px; margin: 0; letter-spacing: 0.01em; }
+    .section-sub { font-size: 12px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+    .empty { color: #15803d; font-weight: 600; margin: 6px 0; }
+
+    /* Categories */
+    .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+    .cat { break-inside: avoid; }
+    .cat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .cat-name { font-size: 14px; font-weight: 600; }
+    .cat-score { font-size: 15px; font-weight: 700; }
+    .bar {
+      height: 8px;
+      background: #eef2f7;
+      border-radius: 999px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .bar span { display: block; height: 100%; border-radius: 999px; }
+    .cat-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+    /* Issues */
+    .group { margin-top: 18px; }
+    .group:first-of-type { margin-top: 0; }
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+    .group-title .dot { width: 8px; height: 8px; }
+    .group-count {
+      font-size: 11px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .issue {
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      background: #fff;
+    }
+    .issue.sev-P0 { border-left-color: var(--p0); }
+    .issue.sev-P1 { border-left-color: var(--p1); }
+    .issue.sev-P2 { border-left-color: var(--p2); }
+    .issue-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .issue-head h4 { font-size: 15px; margin: 0; flex: 1 1 auto; }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .chip.sev-P0 { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .chip.sev-P1 { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .chip.sev-P2 { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .cat-tag { font-size: 11px; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+    .issue-detail { margin: 9px 0 0; font-size: 14px; color: #334155; }
+    .mini-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .evidence { margin-top: 12px; }
+    .evidence pre {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-x: auto;
+    }
+    .fix {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .fix p { margin: 0; font-size: 13px; color: #1e3a8a; }
+    .fix-hours {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    /* Quote */
+    .quote-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .quote-table th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 0 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .quote-table th:last-child, .quote-table td:last-child { text-align: right; }
+    .quote-table td { padding: 11px 0; border-bottom: 1px solid #f1f5f9; }
+    .quote-table .line-count { color: var(--muted); font-size: 12px; margin-left: 4px; }
+    .quote-table tr.total td {
+      border-bottom: 0;
+      border-top: 2px solid var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+      padding-top: 12px;
+    }
+    .quote-note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+
+    /* Footer */
+    .footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 12px; }
+    .footer p { max-width: 640px; margin: 6px auto 0; line-height: 1.6; }
+
+    @media (max-width: 720px) {
+      .page { padding: 16px 14px 32px; }
+      .hero { padding: 24px 22px 20px; }
+      .hero-main { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 26px; }
+      .summary, .cats { grid-template-columns: 1fr; }
+      .fix { flex-direction: column; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .hero, .stat, .card { box-shadow: none; }
+      .issue, .stat, .cat, .hero, .quote-card { break-inside: avoid; }
+      .card { border-color: #dbe2ea; }
+      .issues-card { break-before: page; }
+      .group-title, .section-head { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        {% if logo %}<img src="{{ logo }}" alt="">{% endif %}
+        <span>{{ brand }}</span>
+      </div>
+      <div class="date">{{ date }}</div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-text">
+        <div class="eyebrow">{{ chrome.tagline }}</div>
+        <h1>{{ domain }}</h1>
+      </div>
+      <div>
+        <svg width="146" height="146" viewBox="0 0 146 146" role="img" aria-label="{{ chrome.score }}">
+          <circle cx="73" cy="73" r="{{ ring_radius }}" fill="none"
+                  stroke="rgba(255,255,255,0.16)" stroke-width="10"></circle>
+          <circle cx="73" cy="73" r="{{ ring_radius }}" fill="none"
+                  stroke="{{ score_color }}" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="{{ ring_circumference }}"
+                  stroke-dashoffset="{{ ring_offset }}"
+                  transform="rotate(-90 73 73)"></circle>
+          <text x="73" y="72" text-anchor="middle" fill="#f8fafc"
+                font-size="30" font-weight="700">{{ overall_text }}</text>
+          <text x="73" y="92" text-anchor="middle" fill="#cbd5e1" font-size="11">/ 100</text>
+        </svg>
+        <div class="ring-label">{{ chrome.score }}</div>
+      </div>
+    </div>
+    <div class="hero-foot">{{ chrome.scope }}</div>
+  </header>
+
+  <section class="summary">
+    <div class="stat">
+      <span class="stat-label">{{ chrome.pending }}</span>
+      <strong class="stat-value">{{ pending }}</strong>
+      <span class="stat-hint">
+        <i class="dot p0"></i>{{ counts.P0 }}
+        <i class="dot p1"></i>{{ counts.P1 }}
+        <i class="dot p2"></i>{{ counts.P2 }}
+      </span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">{{ chrome.hours }}</span>
+      <strong class="stat-value">{{ quote.hours }} <small>{{ chrome.hours_unit }}</small></strong>
+      <span class="stat-hint">{{ chrome.hours_note }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">{{ chrome.quote_short }}</span>
+      <strong class="stat-value">{{ quote.amount }}</strong>
+      <span class="stat-hint">{{ chrome.rate_note }}</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>{{ chrome.categories }}</h2>
+      <span class="section-sub">{{ passed }} / {{ applicable_total }}</span>
+    </div>
+    <div class="cats">
+      {% for c in categories %}
+      <div class="cat">
+        <div class="cat-top">
+          <span class="cat-name">{{ c.label }}</span>
+          <span class="cat-score" style="color: {{ c.color }}">{{ c.score_text }}</span>
+        </div>
+        <div class="bar"><span style="width: {{ c.bar }}%; background: {{ c.color }};"></span></div>
+        <div class="cat-meta">{{ c.passed }} / {{ c.total }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card issues-card">
+    <div class="section-head">
+      <h2>{{ chrome.issues }}</h2>
+      <span class="section-sub">{{ issues_count }}</span>
+    </div>
+    {% if groups %}
+      {% for g in groups %}
+      <div class="group">
+        <h3 class="group-title">
+          <i class="dot {{ g.severity|lower }}"></i>{{ g.label }}
+          <span class="group-count">{{ g.entries|length }}</span>
+        </h3>
+        {% for issue in g.entries %}
+        <article class="issue {{ 'sev-' ~ issue.severity }}">
+          <div class="issue-head">
+            <span class="chip {{ 'sev-' ~ issue.severity }}">{{ issue.severity_label }}</span>
+            <h4>{{ issue.title }}</h4>
+            <span class="cat-tag">{{ issue.category_label }}</span>
+          </div>
+          <p class="issue-detail">{{ issue.detail }}</p>
+          {% if issue.evidence %}
+          <div class="evidence">
+            <div class="mini-label">{{ chrome.evidence }}</div>
+            <pre>{{ issue.evidence }}</pre>
+          </div>
+          {% endif %}
+          <div class="fix">
+            <div>
+              <div class="mini-label">{{ chrome.fix }}</div>
+              <p>{{ issue.fix }}</p>
+            </div>
+            <span class="fix-hours">{{ issue.hours }} {{ chrome.hours_unit }}</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">{{ chrome.no_issues }}</p>
+    {% endif %}
+    {% if passed > 0 %}
+    <p class="muted">{{ passed_note }}</p>
+    {% endif %}
+  </section>
+
+  <section class="card quote-card">
+    <div class="section-head">
+      <h2>{{ chrome.quote_title }}</h2>
+    </div>
+    {% if quote.lines %}
+    <table class="quote-table">
+      <thead>
+        <tr>
+          <th>{{ chrome.pending }}</th>
+          <th>{{ chrome.hours }}</th>
+          <th>{{ chrome.amount }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in quote.lines %}
+        <tr>
+          <td>
+            <span class="chip {{ 'sev-' ~ line.severity }}">{{ line.label }}</span>
+            <span class="line-count">× {{ line.count }}</span>
+          </td>
+          <td>{{ line.hours }} {{ chrome.hours_unit }}</td>
+          <td>{{ line.amount }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="total">
+          <td colspan="2">{{ chrome.quote_total }}</td>
+          <td>{{ quote.amount }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="quote-note">{{ quote.note }}</p>
+    {% else %}
+    <p class="muted">{{ chrome.quote_empty }}</p>
+    {% endif %}
+  </section>
+
+  <footer class="footer">
+    <div>{{ chrome.footer_generated }} · {{ brand }}</div>
+    <p>{{ chrome.disclaimer }}</p>
+  </footer>
+</main>
+</body>
+</html>
