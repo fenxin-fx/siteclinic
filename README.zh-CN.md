@@ -4,7 +4,7 @@
 
 做建站、改站、运维外包的人，缺的通常不是检测工具，而是一份客户看得懂、能据此付钱的文档。SiteClinic 输入一个网址，输出单文件 HTML 报告：分类评分、按 P0/P1/P2 排序的问题清单、证据、修复建议、预估工时，以及按你的时薪计算的报价。
 
-[English README](README.md) · [示例报告](docs/sample-report.html) · [PDF 版](docs/sample-report.pdf)
+[English README](README.md) · [在线示例](https://fenxin-fx.github.io/siteclinic/sample-report.html) · [PDF 版](docs/sample-report.pdf)
 
 ![SiteClinic 示例报告](docs/preview.png)
 

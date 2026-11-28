@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteClinic · 网站体检所</title>
+  <meta name="description" content="一条命令，把网站问题变成可以直接发给客户的报告和报价单。">
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 56px 24px 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--brand); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 13px; letter-spacing: .04em;
+    }
+    .brand-name { font-weight: 700; font-size: 17px; }
+    .brand-sub { color: var(--muted); font-size: 13px; }
+    h1 { font-size: 42px; line-height: 1.2; margin: 40px 0 14px; letter-spacing: -.02em; }
+    .lede { font-size: 19px; color: #334155; max-width: 700px; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 15px;
+      border: 1px solid transparent;
+    }
+    .btn.primary { background: var(--brand); color: #fff; }
+    .btn.primary:hover { background: #1d4ed8; text-decoration: none; }
+    .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { border-color: #cbd5e1; text-decoration: none; }
+    .shot {
+      display: block; width: 100%; height: auto;
+      border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, .10);
+      background: var(--surface);
+    }
+    .caption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+    section { margin-top: 56px; }
+    h2 { font-size: 22px; margin: 0 0 16px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    pre {
+      background: #0f172a; color: #e2e8f0;
+      padding: 18px 20px; border-radius: 12px;
+      overflow-x: auto; font-size: 14px; line-height: 1.7;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    pre .c { color: #94a3b8; }
+    footer {
+      margin-top: 64px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    @media (max-width: 760px) {
+      .wrap { padding-top: 36px; }
+      h1 { font-size: 32px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">SC</div>
+      <div>
+        <div class="brand-name">SiteClinic</div>
+        <div class="brand-sub">网站体检所</div>
+      </div>
+    </div>
+
+    <h1>把网站问题变成一张<br>客户愿意付钱的报告</h1>
+    <p class="lede">
+      输入一个网址，输出单文件 HTML：分类评分、P0/P1/P2 问题清单、证据与修复建议、预估工时，
+      以及按你的时薪计算的修复报价。白标交付，离线可看，浏览器直接打印成 PDF。
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="sample-report.html">查看示例报告 →</a>
+      <a class="btn ghost" href="sample-report.pdf">下载 PDF</a>
+      <a class="btn ghost" href="https://github.com/fenxin-fx/siteclinic">GitHub 源码</a>
+    </div>
+
+    <a href="sample-report.html">
+      <img class="shot" src="preview.png" alt="SiteClinic 示例报告封面">
+    </a>
+    <div class="caption">示例报告：中文、白标、按 ¥300/小时报价。断网也能打开。</div>
+
+    <section>
+      <h2>三条命令跑起来</h2>
+      <pre><span class="c"># 需要 Python 3.10+ 和 uv</span>
+git clone https://github.com/fenxin-fx/siteclinic.git
+cd siteclinic &amp;&amp; uv sync
+uv run siteclinic https://example.com --brand "你的工作室" --rate 500</pre>
+    </section>
+
+    <section>
+      <h2>和 Lighthouse 有什么不同</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>不只列问题，还给报价</h3>
+          <p>每个未通过项带修复工时，按 P0/P1/P2 汇总后乘以你的费率。</p>
+        </div>
+        <div class="card">
+          <h3>中国站点适配</h3>
+          <p>ICP 备案号、百度移动适配、中文标点与标题宽度，国际工具通常不查。</p>
+        </div>
+        <div class="card">
+          <h3>白标、单文件、零服务端</h3>
+          <p>--brand 和 --logo 换成你的品牌，报告内联 CSS，无账号、无遥测。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>MIT License · 本地运行，无账号、无 API key</span>
+      <span><a href="https://github.com/fenxin-fx/siteclinic#readme">文档</a> · <a href="https://github.com/fenxin-fx/siteclinic/issues">反馈</a></span>
+    </footer>
+  </div>
+</body>
+</html>

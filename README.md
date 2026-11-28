@@ -4,7 +4,7 @@
 
 You sell website fixes. SiteClinic turns a URL into a single-file HTML report you can send to a client today: scores, prioritized issues, evidence, suggested fixes, estimated hours, and a quote based on your hourly rate.
 
-[中文说明](README.zh-CN.md) · [Sample report](docs/sample-report.html) · [PDF](docs/sample-report.pdf)
+[中文说明](README.zh-CN.md) · [Live demo](https://fenxin-fx.github.io/siteclinic/sample-report.html) · [PDF](docs/sample-report.pdf)
 
 ![SiteClinic sample report](docs/preview.png)
 
